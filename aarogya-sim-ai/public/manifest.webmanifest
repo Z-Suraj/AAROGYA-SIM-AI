@@ -1,7 +1,7 @@
 {
-  "name": "AAROGYA SIM AI — Intelligence Meets Human Anatomy",
+  "name": "AAROGYA SIM AI — Intelligence Meets Human Anatomy.",
   "short_name": "AAROGYA SIM AI",
-  "description": "Explore 2,234 structures of the human body in 3D with interactive clinical learning simulations.",
+  "description": "AI-powered immersive medical education and anatomical simulation platform.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -139,7 +139,7 @@ function Snapshot() {
       if (!blob) return
       const a = document.createElement('a')
       a.href = URL.createObjectURL(blob)
-      a.download = `body-atlas-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`
+      a.download = `aarogya-sim-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 1000)
     })
