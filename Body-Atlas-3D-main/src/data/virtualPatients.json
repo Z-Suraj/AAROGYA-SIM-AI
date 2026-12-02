@@ -1,0 +1,425 @@
+[
+  {
+    "id": "case-cardio-01",
+    "topic": "Cardiovascular",
+    "systemId": "cardiac",
+    "difficulty": "Foundational",
+    "title": "Left Ventricular Outflow & Valve Mechanics",
+    "badge": "Fictional Training Simulation",
+    "learningObjectives": [
+      "Identify the four cardiac chambers and great vessels on the 3D heart model.",
+      "Trace oxygenated versus deoxygenated blood circuits through the heart.",
+      "Compare normal outflow versus illustrative aortic valve narrowing."
+    ],
+    "patient": {
+      "name": "Arjun M. (Fictional)",
+      "age": 58,
+      "sex": "Male",
+      "presentation": "Exertional chest tightness during brisk walking, relieved with rest (fictional educational scenario)."
+    },
+    "history": "10-year simulated history of elevated systemic blood pressure. Non-smoker. This training case explores how the left ventricle pumps against systemic resistance, how the ascending aorta distributes blood, and how the left coronary artery perfuses the myocardium.",
+    "findings": [
+      {
+        "id": "cf-1",
+        "text": "Educational finding involving the left ventricular cavity and increased systemic outflow workload.",
+        "entity": "left ventricle",
+        "context": "cardiac"
+      },
+      {
+        "id": "cf-2",
+        "text": "Illustrative outflow focus at the ascending aorta and aortic valve region.",
+        "entity": "ascending aorta",
+        "context": "cardiac"
+      },
+      {
+        "id": "cf-3",
+        "text": "Myocardial perfusion reference along the left coronary artery.",
+        "entity": "left coronary artery",
+        "context": "cardiac"
+      }
+    ],
+    "simulationRef": {
+      "organKey": "heart",
+      "mode": "abnormal"
+    },
+    "stages": [
+      {
+        "stageNumber": 1,
+        "title": "Stage 1: Case Introduction",
+        "cameraMode": "overview",
+        "focusEntity": null,
+        "activateSimulation": false,
+        "summary": "Review the fictional training profile and learning objectives from the whole-body reference view before isolating the cardiovascular system."
+      },
+      {
+        "stageNumber": 2,
+        "title": "Stage 2: Educational History",
+        "cameraMode": "system",
+        "focusEntity": "heart",
+        "activateSimulation": false,
+        "summary": "Examine the simulated medical history and click any educational finding below to inspect how the Case-to-3D Engine validates and maps anatomical references."
+      },
+      {
+        "stageNumber": 3,
+        "title": "Stage 3: Anatomical Exploration",
+        "cameraMode": "structure",
+        "focusEntity": "left ventricle",
+        "activateSimulation": false,
+        "summary": "Focus on the Left Ventricular Cavity, Ascending Aorta, and Left Coronary Artery. Click structures directly on the 3D model to inspect their case relevance."
+      },
+      {
+        "stageNumber": 4,
+        "title": "Stage 4: Interactive Simulation",
+        "cameraMode": "organ",
+        "focusEntity": "ascending aorta",
+        "activateSimulation": true,
+        "summary": "Observe the simplified 3D blood-flow particles and compare normal valve outflow against illustrative valve narrowing."
+      },
+      {
+        "stageNumber": 5,
+        "title": "Stage 5: Knowledge Assessment",
+        "cameraMode": "organ",
+        "focusEntity": "heart",
+        "activateSimulation": false,
+        "summary": "Complete both Type A knowledge questions and Type B interactive 3D structure identification directly on the heart model."
+      },
+      {
+        "stageNumber": 6,
+        "title": "Stage 6: Case Review",
+        "cameraMode": "organ",
+        "focusEntity": "heart",
+        "activateSimulation": false,
+        "summary": "Review your actual case score, 3D identification accuracy, and recommended revision topics."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Which cardiac chamber directly pumps oxygenated blood into the ascending aorta?",
+        "options": ["Right atrium", "Right ventricular cavity", "Left ventricular cavity", "Pulmonary trunk"],
+        "answer": 2,
+        "explanation": "The left ventricular cavity contracts to eject oxygenated blood through the aortic valve into the ascending aorta.",
+        "focusEntity": "left ventricle"
+      },
+      {
+        "q": "Which vessel supplies oxygen-rich blood directly to the muscular wall of the left ventricle?",
+        "options": ["Superior vena cava", "Left coronary artery", "Pulmonary trunk", "Right atrium"],
+        "answer": 1,
+        "explanation": "The left coronary artery arises near the aortic root and perfuses the left ventricular myocardium.",
+        "focusEntity": "left coronary artery"
+      },
+      {
+        "q": "Why is the left ventricular wall thicker than the right ventricular wall?",
+        "options": ["It pumps blood only to the lungs", "It generates higher pressure for systemic circulation", "It receives venous blood from the body", "It has no valves"],
+        "answer": 1,
+        "explanation": "Systemic circulation has much higher vascular resistance than pulmonary circulation, requiring thicker myocardium.",
+        "focusEntity": "ventricular wall"
+      }
+    ],
+    "identificationTasks": [
+      {
+        "id": "id-cardio-1",
+        "prompt": "Click the Left ventricular cavity directly on the 3D Heart model.",
+        "organKey": "heart",
+        "expectedStructureId": "left-ventricle",
+        "expectedLabel": "Left ventricular cavity",
+        "hint": "Look at the thicker-walled lower left pumping chamber.",
+        "explanation": "The left ventricular cavity is the primary systemic pumping chamber feeding the ascending aorta."
+      },
+      {
+        "id": "id-cardio-2",
+        "prompt": "Click the Ascending aorta directly on the 3D Heart model.",
+        "organKey": "heart",
+        "expectedStructureId": "ascending-aorta",
+        "expectedLabel": "Ascending aorta",
+        "hint": "The large vessel rising superiorly out of the left ventricle.",
+        "explanation": "The ascending aorta receives systemic outflow before curving into the aortic arch."
+      }
+    ],
+    "references": [
+      "BodyParts3D 4.0 © DBCLS (CC BY 4.0)",
+      "OrganUI Heart 3D Reference Model"
+    ]
+  },
+  {
+    "id": "case-resp-01",
+    "topic": "Respiratory",
+    "systemId": "respiratory",
+    "difficulty": "Foundational",
+    "title": "Conducting Airways & Bronchial Narrowing",
+    "badge": "Fictional Training Simulation",
+    "learningObjectives": [
+      "Trace airflow from the trachea into the right and left bronchial trees.",
+      "Distinguish lobar and segmental regions of the right and left lungs.",
+      "Understand how illustrative bronchial narrowing alters airflow resistance."
+    ],
+    "patient": {
+      "name": "Ananya S. (Fictional)",
+      "age": 24,
+      "sex": "Female",
+      "presentation": "Episodic wheezing and shortness of breath in cold air (fictional educational scenario)."
+    },
+    "history": "Simulated educational profile exploring how airway smooth muscle constriction in the conducting bronchi affects airflow resistance and breathing mechanics.",
+    "findings": [
+      {
+        "id": "rf-1",
+        "text": "Central conducting airway patency along the trachea.",
+        "entity": "trachea",
+        "context": "respiratory"
+      },
+      {
+        "id": "rf-2",
+        "text": "Illustrative bronchial narrowing concept involving the right bronchial tree.",
+        "entity": "right bronchial tree",
+        "context": "respiratory"
+      },
+      {
+        "id": "rf-3",
+        "text": "Segmental ventilation reference in the right posterior basal segment.",
+        "entity": "right posterior basal segment",
+        "context": "respiratory"
+      }
+    ],
+    "simulationRef": {
+      "organKey": "lungs",
+      "mode": "abnormal"
+    },
+    "stages": [
+      {
+        "stageNumber": 1,
+        "title": "Stage 1: Case Introduction",
+        "cameraMode": "overview",
+        "focusEntity": null,
+        "activateSimulation": false,
+        "summary": "Begin from the whole-body reference view to orient the thoracic cavity and respiratory system."
+      },
+      {
+        "stageNumber": 2,
+        "title": "Stage 2: Educational History",
+        "cameraMode": "system",
+        "focusEntity": "lungs",
+        "activateSimulation": false,
+        "summary": "Review the simulated respiratory history and click any finding to validate its anatomical mapping."
+      },
+      {
+        "stageNumber": 3,
+        "title": "Stage 3: Anatomical Exploration",
+        "cameraMode": "structure",
+        "focusEntity": "trachea",
+        "activateSimulation": false,
+        "summary": "Inspect the Trachea, Right Bronchial Tree, and Right Posterior Basal Segment on the 3D lungs model."
+      },
+      {
+        "stageNumber": 4,
+        "title": "Stage 4: Interactive Simulation",
+        "cameraMode": "organ",
+        "focusEntity": "right bronchial tree",
+        "activateSimulation": true,
+        "summary": "Compare normal patent airway breathing with illustrative bronchial narrowing and increased respiratory rate."
+      },
+      {
+        "stageNumber": 5,
+        "title": "Stage 5: Knowledge Assessment",
+        "cameraMode": "organ",
+        "focusEntity": "lungs",
+        "activateSimulation": false,
+        "summary": "Answer the respiratory knowledge questions and identify structures directly on the 3D lungs."
+      },
+      {
+        "stageNumber": 6,
+        "title": "Stage 6: Case Review",
+        "cameraMode": "organ",
+        "focusEntity": "lungs",
+        "activateSimulation": false,
+        "summary": "Review your case completion report, accuracy, and recommended modules."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Which structure serves as the central windpipe before bifurcating into the right and left bronchi?",
+        "options": ["Esophagus", "Trachea", "Lingula", "Aortic arch"],
+        "answer": 1,
+        "explanation": "The trachea is the central cartilaginous airway conducting air from the larynx to the main bronchi.",
+        "focusEntity": "trachea"
+      },
+      {
+        "q": "How many lobes does the right lung typically have compared to the left lung?",
+        "options": ["2 right, 3 left", "3 right, 2 left", "4 right, 2 left", "2 right, 2 left"],
+        "answer": 1,
+        "explanation": "The right lung has three lobes (superior, middle, inferior), while the left lung has two lobes to accommodate the heart.",
+        "focusEntity": "right bronchial tree"
+      },
+      {
+        "q": "During illustrative bronchospasm, what happens to the bronchial lumen and airway resistance?",
+        "options": ["Lumen widens, resistance drops", "Lumen narrows, resistance increases", "Lumen stays unchanged", "Trachea collapses completely"],
+        "answer": 1,
+        "explanation": "Smooth muscle constriction narrows the bronchial lumen, increasing airflow resistance and work of breathing.",
+        "focusEntity": "left bronchial tree"
+      }
+    ],
+    "identificationTasks": [
+      {
+        "id": "id-resp-1",
+        "prompt": "Click the Trachea directly on the 3D Lungs model.",
+        "organKey": "lungs",
+        "expectedStructureId": "FMA7394",
+        "expectedLabel": "Trachea",
+        "hint": "The central vertical airway tube at the top of the lungs.",
+        "explanation": "The trachea conducts air down into the right and left main bronchi."
+      },
+      {
+        "id": "id-resp-2",
+        "prompt": "Click the Right bronchial tree directly on the 3D Lungs model.",
+        "organKey": "lungs",
+        "expectedStructureId": "FMA26661",
+        "expectedLabel": "Right bronchial tree",
+        "hint": "Look inside the right lung hilum branching from the trachea.",
+        "explanation": "The right bronchial tree distributes inspired air to the three lobes of the right lung."
+      }
+    ],
+    "references": [
+      "BodyParts3D 4.0 © DBCLS (CC BY 4.0)",
+      "OrganUI Lungs 3D Reference Model"
+    ]
+  },
+  {
+    "id": "case-neuro-01",
+    "topic": "Neurology",
+    "systemId": "nervous",
+    "difficulty": "Intermediate",
+    "title": "Cortical Lobes & Functional Localization",
+    "badge": "Fictional Training Simulation",
+    "learningObjectives": [
+      "Locate the frontal, temporal, parietal, and occipital lobes on the 3D brain.",
+      "Relate expressive speech and auditory comprehension to left-hemisphere regions.",
+      "Inspect the cerebellum and brainstem in relation to the cerebrum."
+    ],
+    "patient": {
+      "name": "Rohan V. (Fictional)",
+      "age": 64,
+      "sex": "Male",
+      "presentation": "Difficulty forming spoken words while understanding questions clearly (fictional educational scenario)."
+    },
+    "history": "Simulated neuroanatomy training case designed to map functional cortical regions — comparing expressive speech, language comprehension, and cerebellar motor coordination.",
+    "findings": [
+      {
+        "id": "nf-1",
+        "text": "Illustrative cortical focus in the left frontal lobe (expressive speech & motor planning).",
+        "entity": "left frontal lobe",
+        "context": "brain"
+      },
+      {
+        "id": "nf-2",
+        "text": "Comparison region in the left temporal lobe (language comprehension).",
+        "entity": "left temporal lobe",
+        "context": "brain"
+      },
+      {
+        "id": "nf-3",
+        "text": "Motor coordination reference in the cerebellum.",
+        "entity": "cerebellum",
+        "context": "brain"
+      }
+    ],
+    "simulationRef": {
+      "organKey": "brain",
+      "mode": "abnormal"
+    },
+    "stages": [
+      {
+        "stageNumber": 1,
+        "title": "Stage 1: Case Introduction",
+        "cameraMode": "overview",
+        "focusEntity": null,
+        "activateSimulation": false,
+        "summary": "Start from the whole-body view to see the central nervous system inside the cranial vault."
+      },
+      {
+        "stageNumber": 2,
+        "title": "Stage 2: Educational History",
+        "cameraMode": "system",
+        "focusEntity": "brain",
+        "activateSimulation": false,
+        "summary": "Review the fictional neurological history and click each finding to verify its validated brain manifest mapping."
+      },
+      {
+        "stageNumber": 3,
+        "title": "Stage 3: Anatomical Exploration",
+        "cameraMode": "structure",
+        "focusEntity": "left frontal lobe",
+        "activateSimulation": false,
+        "summary": "Explore the Left Frontal Lobe, Left Temporal Lobe, and Cerebellum on the 3D brain model."
+      },
+      {
+        "stageNumber": 4,
+        "title": "Stage 4: Interactive Simulation",
+        "cameraMode": "organ",
+        "focusEntity": "left frontal lobe",
+        "activateSimulation": true,
+        "summary": "Inspect the illustrative focal region overlay (educational only, not an MRI-derived tumor) and adjust overlay visibility."
+      },
+      {
+        "stageNumber": 5,
+        "title": "Stage 5: Knowledge Assessment",
+        "cameraMode": "organ",
+        "focusEntity": "brain",
+        "activateSimulation": false,
+        "summary": "Complete the neuroanatomy questions and 3D brain region identification tasks."
+      },
+      {
+        "stageNumber": 6,
+        "title": "Stage 6: Case Review",
+        "cameraMode": "organ",
+        "focusEntity": "brain",
+        "activateSimulation": false,
+        "summary": "Review your case completion report and recommended modules."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Which brain region is most closely associated with expressive speech production and motor planning?",
+        "options": ["Left occipital lobe", "Left frontal lobe", "Cerebellum", "Medulla oblongata"],
+        "answer": 1,
+        "explanation": "The left frontal lobe houses the primary motor cortex and Broca's area for expressive speech production.",
+        "focusEntity": "left frontal lobe"
+      },
+      {
+        "q": "Which lobe is primarily responsible for processing visual information?",
+        "options": ["Occipital lobe", "Temporal lobe", "Parietal lobe", "Frontal lobe"],
+        "answer": 0,
+        "explanation": "The occipital lobe at the posterior pole of the cerebrum contains the primary visual cortex.",
+        "focusEntity": "left occipital lobe"
+      },
+      {
+        "q": "Which structure coordinates balance, posture, and smooth motor execution?",
+        "options": ["Third ventricle", "Left hippocampus", "Cerebellum", "Left temporal lobe"],
+        "answer": 2,
+        "explanation": "The cerebellum integrates sensory and motor signals to fine-tune balance and coordinated movement.",
+        "focusEntity": "cerebellum"
+      }
+    ],
+    "identificationTasks": [
+      {
+        "id": "id-neuro-1",
+        "prompt": "Click the Left frontal lobe directly on the 3D Brain model.",
+        "organKey": "brain",
+        "expectedStructureId": "left-frontal",
+        "expectedLabel": "Left frontal lobe",
+        "hint": "The anterior-most lobe on the left side of the cerebrum.",
+        "explanation": "The left frontal lobe governs executive control, motor planning, and expressive speech."
+      },
+      {
+        "id": "id-neuro-2",
+        "prompt": "Click the Cerebellum directly on the 3D Brain model.",
+        "organKey": "brain",
+        "expectedStructureId": "cerebellum",
+        "expectedLabel": "Cerebellum",
+        "hint": "Tucked posteriorly beneath the occipital lobes.",
+        "explanation": "The cerebellum coordinates balance, posture, and fine motor timing."
+      }
+    ],
+    "references": [
+      "BodyParts3D 4.0 © DBCLS (CC BY 4.0)",
+      "OrganUI Brain 3D Reference Model"
+    ]
+  }
+]

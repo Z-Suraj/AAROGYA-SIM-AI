@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+.gstack/
+.frames/
+outputs/
+.env
+.env.local
+.vercel

@@ -1,0 +1,16 @@
+{
+  "name": "AAROGYA SIM AI — Intelligence Meets Human Anatomy",
+  "short_name": "AAROGYA SIM AI",
+  "description": "Explore 2,234 structures of the human body in 3D with interactive clinical learning simulations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f0e6",
+  "theme_color": "#f5f0e6",
+  "categories": ["education", "medical"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
