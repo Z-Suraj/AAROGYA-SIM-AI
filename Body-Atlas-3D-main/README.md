@@ -4,16 +4,20 @@
 
 ### Intelligence Meets Human Anatomy.
 
-**An AI-Powered Immersive Medical Education & Simulation Platform**
+**AI-Powered Immersive Medical Education & Simulation Platform**
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Three.js](https://img.shields.io/badge/Three.js-3D-000000?style=for-the-badge&logo=threedotjs)
-![Gemini](https://img.shields.io/badge/Google-Gemini_AI-4285F4?style=for-the-badge&logo=google)
+![Gemini](https://img.shields.io/badge/Gemini-Artificial_Intelligence-4285F4?style=for-the-badge&logo=google)
 ![Vite](https://img.shields.io/badge/Vite-Frontend-646CFF?style=for-the-badge&logo=vite)
-![Healthcare](https://img.shields.io/badge/Domain-Healthcare-00875A?style=for-the-badge)
+![Healthcare](https://img.shields.io/badge/Healthcare-Innovation-00875A?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Prototype-orange?style=for-the-badge)
 
-**Explore. Visualize. Understand. Learn.**
+**Explore · Visualize · Understand · Learn**
+
+<img src="./docs/screenshots/overview-light.jpg" width="100%" alt="Interactive anatomical workspace">
+
+*Reference anatomy workspace inherited from Body Atlas 3D.*
 
 </div>
 
@@ -21,365 +25,454 @@
 
 ## Overview
 
-**AAROGYA SIM AI** is an immersive medical education platform designed to bridge the gap between traditional theoretical learning and interactive anatomical understanding.
+AAROGYA SIM AI is an immersive medical education prototype that combines artificial intelligence, interactive 3D anatomy, educational disease simulations, virtual patient scenarios, medical report visualization and adaptive learning.
 
-By combining real-time 3D anatomy, artificial intelligence, educational disease simulations, virtual patient scenarios, medical report visualization and adaptive assessments, the platform aims to transform complex medical information into accessible, interactive learning experiences.
+The platform aims to transform complex medical information into interactive anatomical learning experiences.
 
-Rather than functioning solely as a digital anatomy atlas, AAROGYA SIM AI introduces an interconnected educational ecosystem where anatomical exploration, medical information and intelligent learning assistance work together.
-
-> From static medical information to interactive anatomical intelligence.
+Unlike a conventional anatomy atlas, AAROGYA SIM AI introduces an interconnected educational intelligence layer over an existing 3D anatomical foundation.
 
 ---
 
-## The Problem
+## Project Vision
 
-Traditional medical education faces several challenges:
+```mermaid
+flowchart LR
+    A["Traditional Medical Education"] --> B["AAROGYA SIM AI"]
+    B --> C["Interactive 3D Anatomy"]
+    B --> D["Artificial Intelligence"]
+    B --> E["Educational Simulation"]
+    B --> F["Adaptive Learning"]
 
-- Limited access to advanced anatomical learning resources.
-- Dependence on static diagrams and textbooks.
-- Difficulty visualizing complex anatomical relationships.
-- Limited exposure to interactive clinical learning scenarios.
-- Lack of personalized educational feedback.
-- Difficulty connecting medical terminology with anatomical structures.
-- Unequal access to advanced medical education infrastructure.
+    C --> G["Immersive Medical Education"]
+    D --> G
+    E --> G
+    F --> G
 
-AAROGYA SIM AI aims to address these challenges through an accessible, browser-based learning environment.
+    style B fill:#626b4d,color:#ffffff
+    style G fill:#e8e3d5,color:#25251f
+```
 
 ---
 
-## Our Solution
+## Project Gallery
 
-A unified medical education platform that connects:
+### Immersive Anatomical Workspace
 
-- Interactive 3D anatomy.
-- Educational disease visualization.
-- Artificial intelligence.
-- Fictional clinical case scenarios.
-- Medical report entity mapping.
-- Voice-controlled anatomical exploration.
-- Adaptive learning and performance analytics.
+| Light Environment | Dark Environment |
+| :---: | :---: |
+| ![Light Mode](./docs/screenshots/overview-light.jpg) | ![Dark Mode](./docs/screenshots/overview-dark.jpg) |
 
-All within a single immersive digital workspace.
+### Advanced Anatomical Visualization
+
+| X-Ray Visualization | Exploded Anatomy |
+| :---: | :---: |
+| ![X-Ray](./docs/screenshots/xray.jpg) | ![Exploded View](./docs/screenshots/exploded.jpg) |
+
+### Interactive Organ Exploration
+
+| Cardiovascular Anatomy | Neurological Anatomy |
+| :---: | :---: |
+| ![Heart](./docs/screenshots/heart-structure.jpg) | ![Brain](./docs/screenshots/brain-dark.jpg) |
+
+### Anatomical Reference Models
+
+| Female Anatomy | Muscular System |
+| :---: | :---: |
+| ![Female Anatomy](./docs/screenshots/female.jpg) | ![Muscular System](./docs/screenshots/female-muscles.jpg) |
+
+### Precision Exploration
+
+| Anatomical Focus | Layer Opacity |
+| :---: | :---: |
+| ![Focus Mode](./docs/screenshots/focus-mode.jpg) | ![Opacity Control](./docs/screenshots/opacity.jpg) |
+
+### Educational Experience
+
+| Anatomy Quiz | Anatomical Search |
+| :---: | :---: |
+| ![Quiz](./docs/screenshots/quiz.jpg) | ![Search](./docs/screenshots/search-dark.jpg) |
+
+The gallery above contains existing reference screenshots from the Body Atlas 3D foundation. Updated screenshots of AAROGYA SIM AI's additional modules will be included after feature verification.
 
 ---
 
 ## Core Innovations
 
-| Module | Technical Capability |
+| Innovation | Description |
 | :--- | :--- |
-| **3D Anatomy Explorer** | Interactive anatomical exploration using reference 3D models |
-| **Disease Simulation Lab** | Animated educational visualization of selected disease concepts |
-| **Virtual Patient Lab** | Structured fictional medical learning scenarios |
-| **Case-to-3D Engine** | Mapping educational case information to anatomical structures |
-| **Report-to-3D Visualizer** | Connecting documented report references to reference anatomy |
-| **AI Medical Mentor** | Context-aware educational assistance |
-| **Voice-to-3D Intelligence** | Natural-language anatomical navigation |
-| **Adaptive Assessment** | Performance-based educational assessment |
-| **Learning Analytics** | Learner progress and topic-level performance tracking |
-
-These modules represent the current prototype scope. Individual feature readiness is documented in the feature verification report.
+| Disease Simulation Engine | Interactive educational disease visualizations |
+| Virtual Patient Intelligence | Fictional case-based medical learning |
+| Case-to-3D Engine | Medical terminology mapped to reference anatomy |
+| Report-to-3D Visualizer | Anatomical references extracted from educational reports |
+| AI Medical Mentor | Context-aware anatomical learning assistance |
+| Voice-to-3D Intelligence | Natural-language anatomical navigation |
+| Adaptive Assessment | Performance-based educational recommendations |
+| Learning Analytics | Individual educational progress tracking |
 
 ---
 
-## 01 — Immersive 3D Anatomy Explorer
+## Innovation Ecosystem
 
-Explore the human body through an interactive three-dimensional environment.
+```mermaid
+flowchart TD
+    A["AAROGYA SIM AI"]
 
-### Capabilities
+    A --> B["Anatomical Intelligence"]
+    A --> C["Educational Simulation"]
+    A --> D["AI Assistance"]
+    A --> E["Adaptive Learning"]
 
-- Male and female reference anatomy models.
-- Individual organ exploration.
-- Anatomical system isolation.
-- Interactive structure selection.
-- Anatomical search.
-- Adjustable layer opacity.
-- X-Ray visualization.
-- Exploded anatomical views.
-- Camera focus and rotation.
-- Anatomical quizzes.
-- Light and dark visual environments.
+    B --> B1["3D Anatomy Explorer"]
+    B --> B2["Case-to-3D Mapping"]
+    B --> B3["Report-to-3D Mapping"]
 
-The anatomy foundation is derived from the Body Atlas 3D project.
+    C --> C1["Disease Visualization"]
+    C --> C2["Virtual Patients"]
+
+    D --> D1["AI Medical Mentor"]
+    D --> D2["Voice-to-3D Control"]
+
+    E --> E1["Interactive Assessment"]
+    E --> E2["Learning Analytics"]
+    E --> E3["Personalized Revision"]
+
+    style A fill:#626b4d,color:#ffffff
+    style B fill:#e8e3d5,color:#25251f
+    style C fill:#e8e3d5,color:#25251f
+    style D fill:#e8e3d5,color:#25251f
+    style E fill:#e8e3d5,color:#25251f
+```
 
 ---
 
-## 02 — Interactive Disease Simulation Lab
+## 01 — Interactive Disease Simulation Engine
 
-Transform complex disease concepts into interactive educational visualizations.
+The simulation module is designed to explain selected medical concepts through animated anatomical reference models.
 
-The simulation module is designed to demonstrate selected physiological and anatomical changes through animated 3D reference models.
+### Simulation Workflow
 
-### Educational Focus
+```mermaid
+flowchart TD
+    A["Select Anatomical Organ"] --> B["Load Reference 3D Model"]
+    B --> C["Select Educational Condition"]
+    C --> D["Load Simulation Parameters"]
+    D --> E["Render Educational Overlays"]
+    E --> F["Interactive Simulation"]
+
+    F --> G["Play / Pause"]
+    F --> H["Adjust Speed"]
+    F --> I["Reset"]
+    F --> J["Anatomical Explanation"]
+
+    style F fill:#626b4d,color:#ffffff
+```
+
+### Educational Scope
 
 - Cardiovascular concepts.
 - Respiratory concepts.
 - Neurological concepts.
 - Normal and illustrative abnormal anatomy.
-- Interactive simulation playback.
+- Interactive animation controls.
 - Anatomical highlighting.
-- Educational overlays.
 
-These visualizations are intended for education and are not clinically validated physiological simulations.
+These simulations are educational illustrations, not clinically validated disease models.
 
 ---
 
-## 03 — Virtual Patient Intelligence
+## 02 — Virtual Patient Intelligence
 
-Learn through structured, fictional medical scenarios.
-
-The Virtual Patient Lab connects educational case information with relevant anatomical structures and guided assessments.
+Structured fictional medical cases connect theoretical information with anatomical exploration.
 
 ```mermaid
 flowchart TD
-    A[Fictional Patient Scenario] --> B[Educational Case Information]
-    B --> C[Anatomical Entity Mapping]
-    C --> D[Interactive 3D Visualization]
-    D --> E[Guided Learning]
-    E --> F[Educational Assessment]
-    F --> G[Performance Feedback]
+    A["Select Fictional Patient"] --> B["Read Educational Case"]
+    B --> C["Identify Anatomical References"]
+    C --> D["Case-to-3D Engine"]
+    D --> E["Highlight Relevant Anatomy"]
+    E --> F["Guided Educational Exploration"]
+    F --> G["Interactive Assessment"]
+    G --> H["Performance Feedback"]
+    H --> I["Learning Recommendations"]
+
+    style D fill:#626b4d,color:#ffffff
+    style I fill:#e8e3d5,color:#25251f
 ```
 
-The objective is to help learners understand relationships between medical concepts and human anatomy without presenting automated clinical decisions.
+The module is intended to strengthen anatomical understanding through guided learning rather than automated clinical diagnosis.
 
 ---
 
-## 04 — Case-to-3D Intelligence Engine
+## 03 — Case-to-3D Intelligence
 
-One of the primary innovations of AAROGYA SIM AI is its anatomical mapping architecture.
-
-The engine connects educational medical terminology with existing anatomical structures.
+The anatomical mapping engine connects educational case terminology with validated anatomical structure identifiers.
 
 ```mermaid
-flowchart LR
-    A[Medical Case] --> B[Entity Extraction]
-    B --> C[Terminology Normalization]
-    C --> D[Anatomical Manifest]
-    D --> E[Validated Structure ID]
-    E --> F[3D Anatomy Viewer]
+flowchart TD
+    A["Educational Medical Case"] --> B["Entity Extraction"]
+    B --> C["Terminology Normalization"]
+    C --> D["Anatomical Manifest Lookup"]
+    D --> E{"Valid Structure?"}
+
+    E -->|Yes| F["Validated Anatomical ID"]
+    E -->|Ambiguous| G["Request Clarification"]
+    E -->|No| H["Unmatched Reference"]
+
+    F --> I["Select 3D Structure"]
+    I --> J["Camera Focus"]
+    J --> K["Anatomical Highlight"]
+
+    style D fill:#626b4d,color:#ffffff
+    style K fill:#e8e3d5,color:#25251f
 ```
 
 ### Design Principles
 
-- Anatomical terminology normalization.
-- Validated anatomical structure mapping.
+- Validated anatomical identifiers.
 - Anatomical alias recognition.
-- Left and right structure identification.
-- Ambiguous reference handling.
-- Interactive camera focus.
-- Anatomical structure highlighting.
-
-The system is designed to avoid generating nonexistent anatomical structures.
+- Laterality handling.
+- Ambiguous reference detection.
+- Safe handling of unmatched references.
+- Existing viewer integration.
 
 ---
 
-## 05 — Medical Report-to-3D Visualizer
+## 04 — Medical Report-to-3D Visualizer
 
-An educational visualization system that connects textual medical report references with interactive anatomical models.
+The report visualization module is designed to connect documented anatomical references with interactive reference anatomy.
 
 ```mermaid
 flowchart TD
-    A[Educational PDF or Text Report] --> B[Document Processing]
-    B --> C[Text Extraction]
-    C --> D[Anatomical Entity Recognition]
-    D --> E[Context Validation]
-    E --> F[Anatomical Mapping]
-    F --> G[Interactive Reference Anatomy]
-    F --> H[Supporting Report Evidence]
+    A["Educational PDF / Text Report"] --> B["Document Validation"]
+    B --> C["Text Extraction"]
+    C --> D["Anatomical Entity Recognition"]
+    D --> E["Context and Negation Analysis"]
+    E --> F["Anatomical Mapping"]
+
+    F --> G{"Mapping Available?"}
+
+    G -->|Yes| H["Reference Anatomy Highlight"]
+    G -->|No| I["Unmatched Reference"]
+
+    H --> J["Interactive 3D Visualization"]
+    H --> K["Supporting Report Evidence"]
+
+    style F fill:#626b4d,color:#ffffff
+    style J fill:#e8e3d5,color:#25251f
+```
+
+### Important Limitations
+
+This module does not perform raw MRI interpretation, tumor detection, patient-specific anatomical reconstruction or automated medical diagnosis.
+
+Synthetic educational reports should be used for demonstrations.
+
+---
+
+## 05 — AI Medical Mentor
+
+An educational AI assistant designed to understand the learner's current anatomical context.
+
+```mermaid
+sequenceDiagram
+    participant U as Learner
+    participant UI as Medical Mentor
+    participant C as Anatomy Context
+    participant API as Server API
+    participant AI as Gemini
+    participant V as 3D Viewer
+
+    U->>UI: Ask an anatomical question
+    UI->>C: Retrieve selected anatomy
+    C-->>UI: Validated educational context
+    UI->>API: Send educational request
+    API->>AI: Generate explanation
+    AI-->>API: Educational response
+    API-->>UI: Return response
+    UI->>V: Execute validated anatomy action
+    UI-->>U: Text or voice explanation
+```
+
+### Example Commands
+
+- Show me the human heart.
+- Highlight the left ventricle.
+- Explain the respiratory system.
+- Focus on the brain.
+- Open the heart simulation.
+
+---
+
+## 06 — Voice-to-3D Intelligence
+
+Natural-language interaction with the anatomical workspace.
+
+```mermaid
+flowchart LR
+    A["English Voice Input"] --> B["Speech Recognition"]
+    B --> C["Command Interpretation"]
+    C --> D["Validated Action Engine"]
+    D --> E["3D Anatomy Viewer"]
+
+    C --> F["Educational Explanation"]
+    F --> G["Speech Synthesis"]
+
+    style D fill:#626b4d,color:#ffffff
+    style E fill:#e8e3d5,color:#25251f
 ```
 
 ### Intended Capabilities
 
-- PDF document processing.
-- Manual medical text input.
-- Anatomical entity recognition.
-- Context-aware reference extraction.
-- Negation and uncertainty handling.
-- Supporting textual evidence.
-- Interactive anatomical highlighting.
+- English voice commands.
+- Anatomical structure selection.
+- Camera focus.
+- Organ exploration.
+- Educational audio explanations.
+- Professional male English voice preference.
+- Text-based fallback.
 
-**Important:** This module visualizes documented anatomical references using reference models. It does not reconstruct patient-specific anatomy, interpret raw MRI scans, detect tumors or provide automated diagnoses.
-
-Synthetic educational reports are recommended for demonstration.
+Voice functionality depends on browser compatibility and available speech services.
 
 ---
 
-## 06 — AI Medical Mentor
+## 07 — Adaptive Medical Learning
 
-An intelligent educational assistant designed to provide contextual anatomical explanations.
+The adaptive learning architecture uses actual educational assessment performance to generate targeted recommendations.
 
-The mentor architecture incorporates information from:
+```mermaid
+flowchart TD
+    A["Anatomical Assessment"] --> B["Answer Evaluation"]
+    B --> C["Performance Analysis"]
+    C --> D["Topic-Level Accuracy"]
+    D --> E["Learning Gap Identification"]
+    E --> F["Personalized Recommendation"]
+    F --> G["Targeted Anatomy Practice"]
+    G --> H["Reassessment"]
+    H --> C
 
-- Selected anatomical structures.
-- Active organ models.
-- Educational simulations.
-- Fictional patient scenarios.
-- Current learning topics.
-
-### Example Interactions
-
-- Explain the chambers of the human heart.
-- Show the respiratory system.
-- Explain the structure of the brain.
-- Highlight the left ventricle.
-- Open the heart simulation.
-
-The mentor is intended for educational assistance rather than personalized medical advice.
+    style E fill:#626b4d,color:#ffffff
+    style F fill:#e8e3d5,color:#25251f
+```
 
 ---
 
-## 07 — Voice-to-3D Intelligence
+## 08 — Learning Analytics
 
-Interact with anatomical models through natural-language commands.
+The learning analytics module is designed to transform learner activity into meaningful educational insights.
 
 ```mermaid
 flowchart LR
-    A[Voice Command] --> B[Speech Recognition]
-    B --> C[Command Interpretation]
-    C --> D[Validated Action Engine]
-    D --> E[3D Anatomy Viewer]
-    C --> F[Educational Response]
-    F --> G[Speech Output]
+    A["Quiz Results"] --> E["Learning Progress Engine"]
+    B["Completed Cases"] --> E
+    C["Anatomical Identification"] --> E
+    D["Completed Lessons"] --> E
+
+    E --> F["Topic Performance"]
+    E --> G["Learning Dashboard"]
+    E --> H["Revision Recommendations"]
+
+    style E fill:#626b4d,color:#ffffff
 ```
 
-### Intended Experience
-
-- English voice recognition.
-- Natural-language anatomical navigation.
-- Context-aware educational explanations.
-- Interactive structure selection.
-- Automated camera focus.
-- Professional male English voice preference.
-- Text-command fallback.
-
-Voice availability depends on browser support, installed speech voices and AI provider configuration.
+Institutional demonstration statistics must be clearly distinguished from actual learner data.
 
 ---
 
-## 08 — Adaptive Medical Learning
-
-A performance-oriented educational engine designed to personalize learning recommendations.
+## Complete System Architecture
 
 ```mermaid
-flowchart TD
-    A[Learning Assessment] --> B[Performance Evaluation]
-    B --> C[Topic-Level Analysis]
-    C --> D[Learning Gap Identification]
-    D --> E[Personalized Recommendation]
-    E --> F[Targeted Anatomy Practice]
-    F --> A
+flowchart TB
+    U["Medical Learner"]
+
+    subgraph FRONTEND["Interactive Frontend"]
+        UI["React Workspace"]
+        NAV["Navigation and Controls"]
+        STATE["Zustand Application State"]
+    end
+
+    subgraph MODULES["Medical Education Modules"]
+        DL["Disease Simulation"]
+        VP["Virtual Patient Lab"]
+        RV["Report Visualizer"]
+        AM["AI Medical Mentor"]
+        AS["Adaptive Assessment"]
+    end
+
+    subgraph INTELLIGENCE["Educational Intelligence Layer"]
+        MAP["Anatomical Mapping Engine"]
+        ACT["Validated AI Action Engine"]
+        REP["Report Processing Engine"]
+        ADP["Adaptive Learning Engine"]
+        VOICE["Voice Engine"]
+    end
+
+    subgraph VISUAL["Immersive Visualization"]
+        THREE["Three.js"]
+        R3F["React Three Fiber"]
+        MODEL["Anatomical Assets"]
+        FX["Simulation Effects"]
+    end
+
+    subgraph SERVICES["Supporting Services"]
+        API["Server-Side API"]
+        GEMINI["Gemini AI"]
+        LOCAL["Local Learning Storage"]
+        ANALYTICS["Learning Analytics"]
+    end
+
+    U --> UI
+    UI --> NAV
+    UI --> STATE
+
+    STATE --> DL
+    STATE --> VP
+    STATE --> RV
+    STATE --> AM
+    STATE --> AS
+
+    DL --> FX
+    VP --> MAP
+    RV --> REP
+    REP --> MAP
+    AM --> ACT
+    AM --> VOICE
+    AS --> ADP
+
+    MAP --> R3F
+    ACT --> R3F
+    FX --> R3F
+    R3F --> THREE
+    THREE --> MODEL
+
+    AM --> API
+    API --> GEMINI
+
+    ADP --> LOCAL
+    LOCAL --> ANALYTICS
+
+    style UI fill:#626b4d,color:#ffffff
+    style MAP fill:#626b4d,color:#ffffff
+    style R3F fill:#626b4d,color:#ffffff
+    style GEMINI fill:#e8e3d5,color:#25251f
 ```
 
-### Learning Capabilities
-
-- Anatomy identification exercises.
-- Topic-based assessments.
-- Performance-based scoring.
-- Learning gap identification.
-- Personalized revision recommendations.
-- Targeted anatomical practice.
-- Progress tracking.
-
-The adaptive learning architecture uses transparent performance-based recommendations rather than claiming unsupported clinical or machine learning capabilities.
-
----
-
-## 09 — Learning Analytics
-
-A dedicated educational analytics environment designed to help learners understand their progress.
-
-### Analytics Scope
-
-| Metric | Purpose |
-| :--- | :--- |
-| Assessment Accuracy | Evaluate learning performance |
-| Topic Mastery | Identify educational strengths and weaknesses |
-| Completed Modules | Monitor learning progression |
-| Case Completion | Track fictional scenario participation |
-| Learning Recommendations | Support targeted revision |
-| Anatomical Identification | Evaluate structure recognition |
-
-Institutional analytics, where demonstrated using synthetic data, must be clearly identified as demonstration data.
-
----
-
-## System Architecture
-
-```mermaid
-flowchart TD
-    U[Medical Learner] --> UI[React Interactive Workspace]
-
-    UI --> V[3D Anatomy Engine]
-    UI --> D[Disease Simulation Lab]
-    UI --> P[Virtual Patient Lab]
-    UI --> R[Medical Report Visualizer]
-    UI --> M[AI Medical Mentor]
-    UI --> Q[Adaptive Assessment]
-
-    P --> MAP[Anatomical Mapping Engine]
-    R --> MAP
-
-    MAP --> V
-
-    M --> ACT[Validated AI Action Engine]
-    ACT --> V
-
-    M --> API[Server-Side AI Proxy]
-    API --> GEM[Gemini AI]
-
-    D --> V
-    Q --> L[Learning Progress]
-    L --> A[Learning Analytics]
-
-    V --> ASSETS[3D Anatomical Assets]
-```
+This diagram describes the intended integrated architecture of the prototype.
 
 ---
 
 ## Technology Stack
 
-### Frontend
+<div align="center">
 
-- React
-- JavaScript
-- Vite
-- CSS
-- Zustand
+| Frontend | Visualization | Intelligence | Infrastructure |
+| :---: | :---: | :---: | :---: |
+| React | Three.js | Gemini AI | Node.js |
+| Vite | React Three Fiber | Anatomical Mapping | GitHub |
+| JavaScript | React Three Drei | Adaptive Engine | Vercel |
+| CSS | WebGL | Web Speech API | Server API |
+| Zustand | GLB Models | Validated AI Actions | Local Storage |
 
-### 3D Visualization
-
-- Three.js
-- React Three Fiber
-- React Three Drei
-- Postprocessing
-- WebGL
-- GLB Anatomical Models
-
-### Artificial Intelligence
-
-- Google Gemini integration
-- Context-aware educational assistance
-- Anatomical entity mapping
-- Validated AI action execution
-- Performance-based adaptive learning
-
-### Voice Intelligence
-
-- Web Speech API
-- Speech Recognition
-- Speech Synthesis
-
-### Backend Integration
-
-- Node.js
-- Server-side Gemini proxy
-- API endpoints
-- Environment-based configuration
-
-### Deployment
-
-- GitHub
-- Vercel-compatible configuration
-- Progressive Web App architecture
+</div>
 
 ---
 
@@ -387,78 +480,61 @@ flowchart TD
 
 ```text
 AAROGYA-SIM-AI/
-│
-├── api/
-│   └── mentor.js
-│
-├── server/
-│   └── gemini-proxy.mjs
-│
-├── public/
-│   ├── models/
-│   ├── organs/
-│   └── ATTRIBUTION.md
-│
-├── src/
-│   ├── data/
-│   │   ├── guidedTours.js
-│   │   ├── syntheticReports.js
-│   │   └── virtualPatients.json
-│   │
-│   ├── engine/
-│   │   ├── adaptiveEngine.js
-│   │   ├── aiActionEngine.js
-│   │   ├── anatomyMapper.js
-│   │   ├── reportProcessor.js
-│   │   ├── simulations.js
-│   │   └── voiceEngine.js
-│   │
-│   ├── modules/
-│   │   ├── AdaptiveAssessment.jsx
-│   │   ├── AiMentor.jsx
-│   │   ├── DiseaseLab.jsx
-│   │   ├── LearningDashboard.jsx
-│   │   ├── ReportSidebar.jsx
-│   │   ├── ReportVisualizer.jsx
-│   │   ├── SimulationControls.jsx
-│   │   └── VirtualPatientLab.jsx
-│   │
-│   ├── scene/
-│   ├── ui/
-│   ├── App.jsx
-│   ├── store.js
-│   ├── simStore.js
-│   └── styles.css
-│
-├── docs/
-│   └── FEATURE-VERIFICATION.md
-│
-├── scripts/
-├── .env.example
-├── .gitignore
-├── package.json
-├── vite.config.js
-├── vercel.json
-└── README.md
+└── Body-Atlas-3D-main/
+    ├── api/
+    │   └── mentor.js
+    ├── server/
+    │   └── gemini-proxy.mjs
+    ├── public/
+    │   ├── models/
+    │   ├── organs/
+    │   └── ATTRIBUTION.md
+    ├── src/
+    │   ├── data/
+    │   │   ├── guidedTours.js
+    │   │   ├── syntheticReports.js
+    │   │   └── virtualPatients.json
+    │   ├── engine/
+    │   │   ├── adaptiveEngine.js
+    │   │   ├── aiActionEngine.js
+    │   │   ├── anatomyMapper.js
+    │   │   ├── reportProcessor.js
+    │   │   ├── simulations.js
+    │   │   └── voiceEngine.js
+    │   ├── modules/
+    │   │   ├── AdaptiveAssessment.jsx
+    │   │   ├── AiMentor.jsx
+    │   │   ├── DiseaseLab.jsx
+    │   │   ├── LearningDashboard.jsx
+    │   │   ├── ReportVisualizer.jsx
+    │   │   └── VirtualPatientLab.jsx
+    │   ├── scene/
+    │   ├── ui/
+    │   ├── App.jsx
+    │   ├── store.js
+    │   └── styles.css
+    ├── docs/
+    │   ├── screenshots/
+    │   └── FEATURE-VERIFICATION.md
+    ├── scripts/
+    ├── .env.example
+    ├── package.json
+    ├── vite.config.js
+    ├── vercel.json
+    └── README.md
 ```
 
 ---
 
-## Getting Started
+## Installation
 
-### Prerequisites
-
-- Node.js
-- npm
-- Git
-- A WebGL-compatible modern browser
-- Gemini API credentials for configured online AI functionality
-
-### Clone the Repository
+### Clone Repository
 
 ```bash
 git clone https://github.com/Z-Suraj/AAROGYA-SIM-AI.git
 ```
+
+### Navigate to Project
 
 ```bash
 cd AAROGYA-SIM-AI/Body-Atlas-3D-main
@@ -472,9 +548,11 @@ npm install
 
 ### Environment Configuration
 
-Copy `.env.example` to `.env` and configure the required server-side environment variables according to the example file.
+Create a local `.env` file using `.env.example` as the reference.
 
-Never commit actual API credentials.
+Configure the required server-side Gemini API credentials.
+
+Never expose API credentials in client-side code or commit them to GitHub.
 
 ### Start Development Server
 
@@ -494,7 +572,7 @@ http://localhost:5180
 npm run build
 ```
 
-### Preview Production Build
+### Production Preview
 
 ```bash
 npm run preview
@@ -509,119 +587,82 @@ npm run preview
 - Paramedical trainees.
 - Anatomy educators.
 - Healthcare training institutions.
-- Medical education researchers.
 - Community healthcare training programs.
+- Medical education researchers.
 
 ---
 
-## Potential Social Impact
+## Potential Healthcare and Educational Impact
 
-AAROGYA SIM AI aims to contribute towards:
+```mermaid
+flowchart TD
+    A["AAROGYA SIM AI"] --> B["Accessible Medical Education"]
+    A --> C["Interactive Anatomical Understanding"]
+    A --> D["Personalized Learning"]
+    A --> E["Digital Healthcare Training"]
 
-- Accessible digital medical education.
-- Improved anatomical understanding.
-- Interactive healthcare skill development.
-- Reduced dependence on static learning materials.
-- Personalized educational experiences.
-- Scalable browser-based medical training.
-- Increased accessibility of anatomical learning resources.
+    B --> F["Potential Educational Impact"]
+    C --> F
+    D --> F
+    E --> F
 
-These are intended outcomes and require evaluation through structured learner studies.
+    F --> G["SDG 3: Good Health and Well-Being"]
+    F --> H["SDG 4: Quality Education"]
+    F --> I["SDG 9: Innovation and Infrastructure"]
 
----
-
-## Sustainable Development Goals
-
-The project concept aligns with the following United Nations Sustainable Development Goals:
-
-### SDG 3 — Good Health and Well-Being
-
-Supporting healthcare education and workforce learning.
-
-### SDG 4 — Quality Education
-
-Promoting accessible, interactive and technology-enabled learning.
-
-### SDG 9 — Industry, Innovation and Infrastructure
-
-Encouraging innovation through artificial intelligence and immersive visualization.
-
-This alignment does not imply official endorsement or partnership.
-
----
-
-## Privacy, Safety & Responsible AI
-
-The project is designed around responsible educational AI principles.
-
-- Server-side API credential management.
-- Validated anatomical actions.
-- Educational rather than diagnostic AI responses.
-- Fictional virtual patient scenarios.
-- Synthetic medical reports for demonstrations.
-- Transparent educational recommendations.
-- Avoidance of unsupported medical claims.
-- Privacy-conscious document processing.
-
-The prototype requires further security, privacy and medical content review before institutional or clinical use.
-
----
-
-## Development & Verification Status
-
-AAROGYA SIM AI is currently a development-stage prototype.
-
-Feature implementation and verification details are maintained in:
-
-```text
-docs/FEATURE-VERIFICATION.md
+    style A fill:#626b4d,color:#ffffff
+    style F fill:#e8e3d5,color:#25251f
 ```
 
-Production readiness depends on:
-
-- Successful production build.
-- End-to-end functional testing.
-- AI provider configuration.
-- Browser compatibility.
-- Medical educational content review.
-- Software and asset reuse permission.
+These are intended outcomes. Educational effectiveness requires structured evaluation and expert review.
 
 ---
 
 ## Future Roadmap
 
-- [ ] Expert-reviewed medical simulation library.
+- [ ] Expert-reviewed disease simulation library.
 - [ ] Expanded fictional patient scenarios.
-- [ ] Additional anatomical mapping capabilities.
+- [ ] Advanced anatomical entity mapping.
 - [ ] Institutional learning management integration.
-- [ ] Validated educational effectiveness studies.
-- [ ] Enhanced accessibility.
-- [ ] Expanded offline learning resources.
 - [ ] Augmented and virtual reality exploration.
-- [ ] Collaborative medical learning environments.
+- [ ] Expanded offline educational resources.
+- [ ] Collaborative medical learning.
+- [ ] Educational effectiveness studies.
 
 ---
 
-## Credits & Attribution
+## Feature Verification
 
-AAROGYA SIM AI builds upon the anatomical visualization foundation provided by **Body Atlas 3D**, developed by ImliStack.
+AAROGYA SIM AI is currently a development-stage prototype.
 
-Original project:
+Refer to the feature verification documentation for implementation status, testing results and known limitations.
 
-https://github.com/ImliStack/Body-Atlas-3D
+[View Feature Verification Report](./docs/FEATURE-VERIFICATION.md)
 
-Anatomical datasets, models and third-party resources retain their respective attribution and licensing requirements.
+Production readiness requires functional testing, AI configuration, medical content review, security verification and appropriate software reuse permissions.
 
-Additional attribution information is available in:
+---
 
-```text
-public/ATTRIBUTION.md
-public/organs/ATTRIBUTION.md
-```
+## Credits and Attribution
 
-The AAROGYA SIM AI project focuses on extending the existing anatomy foundation through medical education modules, anatomical intelligence, AI assistance, educational simulations and adaptive learning.
+AAROGYA SIM AI extends the anatomical visualization foundation of [Body Atlas 3D](https://github.com/ImliStack/Body-Atlas-3D), developed by ImliStack.
+
+Existing anatomical assets, reference screenshots and third-party resources retain their respective attribution and licensing requirements.
+
+- [Anatomical Asset Attribution](./public/ATTRIBUTION.md)
+- [Organ Model Attribution](./public/organs/ATTRIBUTION.md)
+
+The additional development focuses on educational disease simulation, virtual patient learning, anatomical entity mapping, AI assistance, voice interaction and adaptive learning.
 
 Software reuse and redistribution permissions must be verified before public distribution.
+
+---
+
+## Medical Disclaimer
+
+AAROGYA SIM AI is an educational and research prototype.
+
+It is not a certified medical device and must not be used for medical diagnosis, treatment decisions, emergency assistance or as a substitute for qualified healthcare professionals.
 
 ---
 
@@ -631,34 +672,18 @@ Software reuse and redistribution permissions must be verified before public dis
 
 ### Suraj Kumar Majhi
 
-**Information Technology | Full-Stack Development | Artificial Intelligence | Immersive Technologies**
+**Information Technology · Artificial Intelligence · Full-Stack Development**
 
 Haldia Institute of Technology
 
 [![GitHub](https://img.shields.io/badge/GitHub-Z--Suraj-181717?style=for-the-badge&logo=github)](https://github.com/Z-Suraj)
 
-</div>
-
 ---
-
-## Medical Disclaimer
-
-AAROGYA SIM AI is an educational and research prototype.
-
-It is not a certified medical device and must not be used for clinical diagnosis, treatment decisions, emergency medical assistance or as a substitute for qualified healthcare professionals.
-
-All disease visualizations, fictional patient scenarios and AI-generated educational explanations require appropriate expert review.
-
----
-
-<div align="center">
 
 # AAROGYA SIM AI
 
 ### The Future of Medical Learning Is Interactive.
 
 **Artificial Intelligence × Human Anatomy × Immersive Education**
-
-*Building a more accessible and intelligent medical learning ecosystem.*
 
 </div>
