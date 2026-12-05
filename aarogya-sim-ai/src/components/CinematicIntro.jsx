@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useAtlas } from '../store.js'
 import './CinematicIntro.css'
 
 const SESSION_KEY = 'aarogya-intro-seen'
-const TRANSITION_MS = 600
+const CROSSFADE_START_SEC = 8.0
+const PRELOAD_APP_AT_SEC = 4.5
+const NATURAL_FADE_MS = 1850
+const SKIP_FADE_MS = 600
 
 function markSeenIntro() {
   try {
@@ -10,58 +14,98 @@ function markSeenIntro() {
   } catch {}
 }
 
-export default function CinematicIntro({ onBuffered, onExitStart, onDone }) {
+function releaseVideoResources(video) {
+  if (!video) return
+  try {
+    video.pause()
+    video.muted = true
+    video.removeAttribute('src')
+    video.load()
+  } catch {}
+}
+
+export default function CinematicIntro({ onBuffered, onPreloadApp, onDone }) {
   const [exiting, setExiting] = useState(false)
+  const [skipping, setSkipping] = useState(false)
   const [needsSoundTap, setNeedsSoundTap] = useState(false)
 
   const videoRef = useRef(null)
   const exitingRef = useRef(false)
+  const preloadStartedRef = useRef(false)
   const initializedRef = useRef(false)
+  const doneTimerRef = useRef(0)
   const audioFadeRaf = useRef(0)
 
-  const finishIntro = useCallback(() => {
-    if (exitingRef.current) return
-    exitingRef.current = true
-    markSeenIntro()
-    onExitStart?.()
-    setExiting(true)
+  const completeAndCleanup = useCallback(() => {
+    clearTimeout(doneTimerRef.current)
+    if (audioFadeRaf.current) cancelAnimationFrame(audioFadeRaf.current)
+    releaseVideoResources(videoRef.current)
+    onDone?.()
+  }, [onDone])
 
-    const video = videoRef.current
-    if (video) {
-      const startVol = video.muted ? 0 : video.volume
-      const fadeMs = 450
-      const startTime = performance.now()
+  const beginCrossfade = useCallback(
+    ({ fadeMs = NATURAL_FADE_MS, isSkip = false } = {}) => {
+      if (exitingRef.current) return
+      exitingRef.current = true
+      markSeenIntro()
 
-      const fadeStep = (now) => {
-        const t = Math.min(1, (now - startTime) / fadeMs)
-        if (videoRef.current) {
-          videoRef.current.volume = Math.max(0, startVol * (1 - t))
+      if (!preloadStartedRef.current) {
+        preloadStartedRef.current = true
+        onPreloadApp?.()
+      }
+
+      if (isSkip) setSkipping(true)
+      setExiting(true)
+
+      const video = videoRef.current
+      if (video) {
+        const startVol = video.muted ? 0 : video.volume
+        const startTime = performance.now()
+
+        const fadeStep = (now) => {
+          const t = Math.min(1, (now - startTime) / fadeMs)
+          if (videoRef.current) {
+            videoRef.current.volume = Math.max(0, startVol * (1 - t))
+          }
+          if (t < 1) {
+            audioFadeRaf.current = requestAnimationFrame(fadeStep)
+          } else if (videoRef.current) {
+            videoRef.current.muted = true
+          }
         }
-        if (t < 1) {
+
+        if (startVol > 0) {
           audioFadeRaf.current = requestAnimationFrame(fadeStep)
-        } else if (videoRef.current) {
-          videoRef.current.pause()
-          videoRef.current.muted = true
+        } else {
+          video.muted = true
         }
       }
 
-      if (startVol > 0) {
-        audioFadeRaf.current = requestAnimationFrame(fadeStep)
-      } else {
-        video.pause()
-        video.muted = true
-      }
-    }
-
-    setTimeout(() => {
-      if (audioFadeRaf.current) cancelAnimationFrame(audioFadeRaf.current)
-      if (videoRef.current) {
-        videoRef.current.pause()
-        videoRef.current.muted = true
-      }
-      onDone?.()
-    }, TRANSITION_MS)
-  }, [onExitStart, onDone])
+      doneTimerRef.current = window.setTimeout(() => {
+        // On natural completion, wait briefly if 3D stage is still finalizing, up to 1.5s
+        if (!isSkip && !useAtlas.getState().ready) {
+          let waited = 0
+          const unsub = useAtlas.subscribe((s) => {
+            if (s.ready) {
+              unsub()
+              completeAndCleanup()
+            }
+          })
+          const cap = window.setInterval(() => {
+            waited += 150
+            if (useAtlas.getState().ready || waited >= 1500) {
+              clearInterval(cap)
+              unsub()
+              completeAndCleanup()
+            }
+          }, 150)
+          return
+        }
+        completeAndCleanup()
+      }, fadeMs)
+    },
+    [onPreloadApp, completeAndCleanup],
+  )
 
   // Wait until sufficient video data is buffered before starting playback once
   useEffect(() => {
@@ -88,7 +132,7 @@ export default function CinematicIntro({ onBuffered, onExitStart, onDone }) {
           await video.play()
           if (!cancelled) setNeedsSoundTap(true)
         } catch {
-          if (!cancelled) finishIntro()
+          if (!cancelled) beginCrossfade({ fadeMs: SKIP_FADE_MS, isSkip: true })
         }
       }
     }
@@ -104,11 +148,31 @@ export default function CinematicIntro({ onBuffered, onExitStart, onDone }) {
     return () => {
       cancelled = true
       clearTimeout(fallbackTimer)
+      clearTimeout(doneTimerRef.current)
       video.removeEventListener('canplaythrough', startPlayback)
       video.removeEventListener('canplay', startPlayback)
       if (audioFadeRaf.current) cancelAnimationFrame(audioFadeRaf.current)
     }
-  }, [onBuffered, finishIntro])
+  }, [onBuffered, beginCrossfade])
+
+  // Synchronize 3D preload (4.5s) and 8-10s crossfade with actual video playback time
+  const handleTimeUpdate = useCallback(() => {
+    const video = videoRef.current
+    if (!video || exitingRef.current) return
+    const t = video.currentTime
+
+    if (t >= PRELOAD_APP_AT_SEC && !preloadStartedRef.current) {
+      preloadStartedRef.current = true
+      onPreloadApp?.()
+    }
+
+    if (t >= CROSSFADE_START_SEC) {
+      const remainingMs = Number.isFinite(video.duration) && video.duration > t
+        ? Math.max(800, Math.round((video.duration - t) * 1000))
+        : NATURAL_FADE_MS
+      beginCrossfade({ fadeMs: remainingMs, isSkip: false })
+    }
+  }, [onPreloadApp, beginCrossfade])
 
   const handleInteraction = useCallback(() => {
     if (exitingRef.current) return
@@ -122,8 +186,8 @@ export default function CinematicIntro({ onBuffered, onExitStart, onDone }) {
       return
     }
 
-    finishIntro()
-  }, [needsSoundTap, finishIntro])
+    beginCrossfade({ fadeMs: SKIP_FADE_MS, isSkip: true })
+  }, [needsSoundTap, beginCrossfade])
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -138,7 +202,7 @@ export default function CinematicIntro({ onBuffered, onExitStart, onDone }) {
 
   return (
     <div
-      className={`cinematic-intro ${exiting ? 'is-exiting' : ''}`}
+      className={`cinematic-intro ${exiting ? 'is-exiting' : ''} ${skipping ? 'is-skipping' : ''}`}
       onClick={handleInteraction}
       role="dialog"
       aria-modal="true"
@@ -153,8 +217,9 @@ export default function CinematicIntro({ onBuffered, onExitStart, onDone }) {
         preload="auto"
         disablePictureInPicture
         controlsList="nodownload nofullscreen noremoteplayback"
-        onEnded={finishIntro}
-        onError={finishIntro}
+        onTimeUpdate={handleTimeUpdate}
+        onEnded={() => beginCrossfade({ fadeMs: SKIP_FADE_MS, isSkip: false })}
+        onError={() => beginCrossfade({ fadeMs: SKIP_FADE_MS, isSkip: true })}
       />
 
       {needsSoundTap && !exiting && (

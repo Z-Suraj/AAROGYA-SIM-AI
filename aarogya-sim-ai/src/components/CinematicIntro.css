@@ -12,7 +12,11 @@
   -webkit-tap-highlight-color: transparent;
   opacity: 1;
   will-change: opacity;
-  transition: opacity 600ms ease-out;
+  transition: opacity 1850ms ease-out;
+}
+
+.cinematic-intro.is-skipping {
+  transition-duration: 600ms;
 }
 
 .cinematic-intro.is-exiting {

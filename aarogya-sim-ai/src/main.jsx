@@ -22,8 +22,8 @@ function Root() {
     import('./App.jsx').catch(() => {})
   }, [])
 
-  const handleExitStart = useCallback(() => {
-    // Mount App progressively as the 600ms opacity transition begins
+  const handlePreloadApp = useCallback(() => {
+    // Mount App behind the intro video so 3D Anatomy Explorer is ready before crossfade
     setMountApp(true)
   }, [])
 
@@ -42,7 +42,7 @@ function Root() {
       {introActive && (
         <CinematicIntro
           onBuffered={handleBuffered}
-          onExitStart={handleExitStart}
+          onPreloadApp={handlePreloadApp}
           onDone={handleDone}
         />
       )}
