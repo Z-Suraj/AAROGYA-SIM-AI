@@ -1,10 +1,15 @@
-import { Component, useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Stage from './scene/Stage.jsx'
 import Sidebar from './ui/Sidebar.jsx'
 import Panel from './ui/Panel.jsx'
 import Icon from './ui/Icon.jsx'
 import Pins from './ui/Pins.jsx'
 import PanelToggles from './ui/PanelToggles.jsx'
+import MentorRobotIcon from './components/MentorRobotIcon.jsx'
+import AutopilotButton from './autopilot/AutopilotButton.jsx'
+import { useAutopilot } from './autopilot/autopilotStore.js'
+
+const AutopilotController = lazy(() => import('./autopilot/AutopilotController.jsx'))
 import DiseaseLab from './modules/DiseaseLab.jsx'
 import VirtualPatientLab from './modules/VirtualPatientLab.jsx'
 import ReportVisualizer from './modules/ReportVisualizer.jsx'
@@ -385,8 +390,9 @@ function TopActions() {
   }
   return (
     <div className="top-actions">
-      <button className={`icon-btn ${mentorOpen ? 'is-on' : ''}`} onClick={toggleMentor} aria-pressed={mentorOpen} aria-label="AI Medical Mentor" data-tip="AI Medical Mentor">
-        <Icon name="sparkles" />
+      <AutopilotButton />
+      <button className={`icon-btn mentor-icon-btn ${mentorOpen ? 'is-on' : ''}`} onClick={toggleMentor} aria-pressed={mentorOpen} aria-label="AI Medical Mentor" data-tip="AI Medical Mentor">
+        <MentorRobotIcon />
       </button>
       <button className="icon-btn" onClick={share} aria-label="Copy a link to this view" data-tip={copied ? 'Link copied' : 'Share this view'}>
         <Icon name={copied ? 'check' : 'share'} />
@@ -408,6 +414,7 @@ export default function App() {
   const panels = useAtlas((s) => s.panels)
   const workspace = useAtlas((s) => s.workspace)
   const mentorOpen = useAtlas((s) => s.mentorOpen)
+  const autopilotActive = useAutopilot((s) => s.active)
 
   const renderRightPanel = () => {
     if (mentorOpen) return <AiMentor />
@@ -444,6 +451,11 @@ export default function App() {
       </div>
       <HoverLabel />
       <HelpSheet />
+      {autopilotActive && (
+        <Suspense fallback={null}>
+          <AutopilotController />
+        </Suspense>
+      )}
     </div>
   )
 }

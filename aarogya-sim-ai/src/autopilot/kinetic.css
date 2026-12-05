@@ -1,0 +1,332 @@
+/* ==========================================================================
+   AAROGYA SIM AI — Kinetic Typography & Motion Graphics Overlay
+   GPU-friendly transform/opacity/clip-path animations only.
+   ========================================================================== */
+
+.kinetic-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 78;
+}
+
+.kinetic-root.is-paused *,
+.kinetic-root.is-paused *::before,
+.kinetic-root.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Transparent full-viewport positioning layer (zero full-screen dimming or washout) */
+.kinetic-stage-veil {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: transparent;
+}
+
+.kinetic-stage-center {
+  max-width: min(820px, 92vw);
+  padding: 20px 28px;
+  border-radius: 20px;
+  background: rgba(245, 240, 230, 0.88);
+  box-shadow: 0 12px 36px rgba(31, 28, 24, 0.08);
+  text-align: center;
+  color: var(--ink, #1f1c18);
+}
+
+:root[data-theme='dark'] .kinetic-stage-center {
+  background: rgba(21, 19, 15, 0.88);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.kinetic-logo {
+  display: block;
+  margin: 0 auto 18px;
+  border-radius: 14px;
+  animation: kFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kinetic-display {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(36px, 6.2vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.kinetic-display-sm {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(28px, 4.4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.kinetic-kicker {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent, #56653f);
+  margin-bottom: 10px;
+}
+
+.kinetic-tagline {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(19px, 2.4vw, 28px);
+  color: var(--accent, #56653f);
+}
+
+/* Word-by-word keyword pills */
+.kinetic-words-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 16px;
+}
+
+.kinetic-word-chip {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong, #d8cfbc);
+  background: var(--paper, #faf7f0);
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.2vw, 26px);
+  color: var(--ink, #1f1c18);
+  animation: kWordPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kinetic-word-chip.is-accent {
+  border-color: var(--accent, #56653f);
+  background: var(--on-bg, #e9ecdf);
+  color: var(--accent, #56653f);
+}
+
+/* Problem Statement Frames */
+.kinetic-diagram-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.kinetic-diagram-svg {
+  color: var(--ink-2, #36322b);
+}
+
+.kinetic-draw-line {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: kDrawLine 1.1s ease-out forwards;
+}
+
+.kinetic-fragments {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 22px;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.8vw, 56px);
+  line-height: 1.05;
+}
+
+.kinetic-frag-left {
+  animation: kFragLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kinetic-frag-right {
+  color: var(--accent, #56653f);
+  animation: kFragRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kinetic-depth-wrap {
+  perspective: 600px;
+}
+
+.kinetic-depth-in {
+  animation: kDepthIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kinetic-rule {
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: var(--accent, #56653f);
+  margin: 10px 0;
+  transform-origin: left;
+  animation: kRuleGrow 0.6s ease-out both;
+}
+
+.kinetic-rule-center {
+  margin: 0 auto 18px;
+  transform-origin: center;
+}
+
+.kinetic-solution-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.kinetic-stat-reveal {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 28px);
+  color: var(--ink, #1f1c18);
+  animation: kFadeUp 0.6s ease-out 0.25s both;
+}
+
+.kinetic-stat-reveal strong {
+  font-weight: 500;
+  font-size: clamp(28px, 3.6vw, 42px);
+  color: var(--accent, #56653f);
+}
+
+/* Floating Organ Typography (upper-left stage safe zone, keeps 3D organ unobstructed) */
+.kinetic-organ-float {
+  position: fixed;
+  top: 78px;
+  left: clamp(20px, 260px, 265px);
+  max-width: 320px;
+  pointer-events: none;
+  animation: kFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kinetic-organ-latin {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--accent, #56653f);
+  margin-bottom: 2px;
+}
+
+.kinetic-organ-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  color: var(--ink, #1f1c18);
+}
+
+.kinetic-organ-sub {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2, #36322b);
+}
+
+/* Floating Contextual Label (Scenes 03-10) */
+.kinetic-badge-float {
+  position: fixed;
+  top: 76px;
+  left: clamp(20px, 260px, 265px);
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 16px;
+  border-left: 2.5px solid var(--accent, #56653f);
+  background: rgba(250, 247, 240, 0.84);
+  border-radius: 0 12px 12px 0;
+  animation: kFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root[data-theme='dark'] .kinetic-badge-float {
+  background: rgba(29, 26, 21, 0.84);
+}
+
+.kinetic-badge-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #56653f);
+}
+
+.kinetic-badge-headline {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--ink, #1f1c18);
+}
+
+/* Keyframes */
+.kinetic-mask-in {
+  animation: kMaskIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kinetic-fade-up {
+  animation: kFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+@keyframes kMaskIn {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kFadeUp {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes kWordPop {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.95); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes kDrawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes kFragLeft {
+  from { opacity: 0; transform: translate3d(0, 0, 0); }
+  to { opacity: 1; transform: translate3d(-10px, -4px, 0); }
+}
+
+@keyframes kFragRight {
+  from { opacity: 0; transform: translate3d(0, 0, 0); }
+  to { opacity: 1; transform: translate3d(10px, 6px, 0); }
+}
+
+@keyframes kDepthIn {
+  from { opacity: 0; transform: translate3d(0, 10px, -90px) scale(0.9); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes kRuleGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 900px) {
+  .kinetic-organ-float,
+  .kinetic-badge-float {
+    left: 16px;
+    top: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-root * {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}

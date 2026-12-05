@@ -1,11 +1,58 @@
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense, useCallback, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
+import CinematicIntro from './components/CinematicIntro.jsx'
 import './styles.css'
+
+const App = lazy(() => import('./App.jsx'))
+
+function hasSeenIntro() {
+  try {
+    return sessionStorage.getItem('aarogya-intro-seen') === '1'
+  } catch {
+    return false
+  }
+}
+
+function Root() {
+  const [introActive, setIntroActive] = useState(() => !hasSeenIntro())
+  const [mountApp, setMountApp] = useState(() => hasSeenIntro())
+
+  const handleBuffered = useCallback(() => {
+    // Pre-warm App chunk only after intro video is buffered
+    import('./App.jsx').catch(() => {})
+  }, [])
+
+  const handleExitStart = useCallback(() => {
+    // Mount App progressively as the 600ms opacity transition begins
+    setMountApp(true)
+  }, [])
+
+  const handleDone = useCallback(() => {
+    setIntroActive(false)
+    setMountApp(true)
+  }, [])
+
+  return (
+    <>
+      {mountApp && (
+        <Suspense fallback={<div style={{ height: '100vh', background: 'var(--bg, #f5f0e6)' }} />}>
+          <App />
+        </Suspense>
+      )}
+      {introActive && (
+        <CinematicIntro
+          onBuffered={handleBuffered}
+          onExitStart={handleExitStart}
+          onDone={handleDone}
+        />
+      )}
+    </>
+  )
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <Root />
   </StrictMode>,
 )
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useAtlas } from '../store.js'
 import { useSimStore } from '../simStore.js'
+import { useAutopilot } from '../autopilot/autopilotStore.js'
 import { ORGANS } from '../organs.js'
 import { SYSTEM_BY_ID } from '../data.js'
 import { GUIDED_TOURS } from '../data/guidedTours.js'
@@ -127,6 +128,7 @@ export default function AiMentor() {
   const abortRef = useRef(null)
   const recognitionRef = useRef(null)
   const manualStopRef = useRef(false)
+  const prevAudioStateRef = useRef('idle')
 
   const SpeechRecognitionApi = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)
   const compatibleVoices = useMemo(() => compatibleMaleEnglishVoices(allVoices), [allVoices])
@@ -138,8 +140,27 @@ export default function AiMentor() {
       abortRef.current?.abort()
       try { recognitionRef.current?.stop() } catch {}
       stopSpeech()
+      useSimStore.getState().setMentorActivity('idle')
     }
   }, [])
+
+  // Sync live AI Mentor activity state to the animated robot icon
+  useEffect(() => {
+    const nextActivity =
+      audioState === 'playing'
+        ? 'speaking'
+        : loading
+          ? 'thinking'
+          : micState === 'Listening'
+            ? 'listening'
+            : 'idle'
+    useSimStore.getState().setMentorActivity(nextActivity)
+
+    if (prevAudioStateRef.current === 'playing' && audioState === 'idle') {
+      useSimStore.getState().triggerMentorCompleted()
+    }
+    prevAudioStateRef.current = audioState
+  }, [audioState, loading, micState])
 
   useEffect(() => {
     if (compatibleVoices.length === 0) return
@@ -273,13 +294,27 @@ export default function AiMentor() {
       },
     ])
 
-    if (autoRead) {
+    if (autoRead && !useAutopilot.getState().active) {
       playMessageAudio(replyText)
+    } else {
+      useSimStore.getState().triggerMentorCompleted()
     }
 
     setLoading(false)
     setMicState('Idle')
   }
+
+  const sendQuestionRef = useRef(null)
+  sendQuestionRef.current = sendQuestion
+
+  useEffect(() => {
+    const onDemo = (e) => {
+      const q = e.detail?.question
+      if (q) sendQuestionRef.current?.(q)
+    }
+    window.addEventListener('aarogya:autopilot-mentor-demo', onDemo)
+    return () => window.removeEventListener('aarogya:autopilot-mentor-demo', onDemo)
+  }, [])
 
   const startMic = () => {
     if (!SpeechRecognitionApi) {

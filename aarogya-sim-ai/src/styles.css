@@ -597,7 +597,7 @@ kbd {
 }
 .sim-textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.sim-chat-thread { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; max-height: 260px; overflow-y: auto; }
+.sim-chat-thread { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; min-height: 120px; max-height: 260px; overflow-y: auto; flex: 1 0 auto; }
 .sim-chat-msg { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: 13px; line-height: 1.5; }
 .sim-chat-msg.is-user { background: var(--on-bg); border-color: var(--on-line); align-self: flex-end; max-width: 88%; }
 .sim-chat-msg p { margin: 4px 0 6px; }
@@ -669,11 +669,13 @@ kbd {
   .app.is-sim-workspace .nav-label { display: flex; }
 }
 
-.sim-audio-bar { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.sim-voice-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.panel > * { flex-shrink: 0; }
+.sim-audio-bar { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); flex-shrink: 0; }
+.sim-voice-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.sim-voice-row .group-name { flex-shrink: 0; white-space: nowrap; }
 .sim-voice-select {
-  flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px;
-  background: var(--paper); color: var(--ink); font: 12px var(--sans);
+  flex: 1 1 160px; min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--paper); color: var(--ink); font: 12px var(--sans); line-height: 1.3;
 }
 .sim-speak-dot {
   display: inline-block; width: 7px; height: 7px; border-radius: 999px;

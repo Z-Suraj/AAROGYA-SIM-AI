@@ -1,0 +1,51 @@
+.cinematic-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #000000;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 1;
+  will-change: opacity;
+  transition: opacity 600ms ease-out;
+}
+
+.cinematic-intro.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cinematic-intro-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+}
+
+.cinematic-intro-sound-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(28px, env(safe-area-inset-bottom, 28px));
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(16, 20, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.94);
+  font: 500 13px/1.2 'Inter', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-intro {
+    transition-duration: 200ms;
+  }
+}

@@ -157,6 +157,10 @@ export const useSimStore = create((set, get) => ({
   setActiveCaseStep: (activeCaseStep) => set({ activeCaseStep }),
   setPatientSystemFilter: (patientSystemFilter) => set({ patientSystemFilter }),
   toggleDemoBenchmark: () => set((s) => ({ showDemoBenchmark: !s.showDemoBenchmark })),
+  mentorActivity: 'idle',
+  mentorCompletedSeq: 0,
+  setMentorActivity: (mentorActivity) => set({ mentorActivity }),
+  triggerMentorCompleted: () => set((s) => ({ mentorCompletedSeq: s.mentorCompletedSeq + 1 })),
 
   addLearningTime: (sec) => set((s) => {
     const next = { ...s, learningSeconds: s.learningSeconds + sec }
